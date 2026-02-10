@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPLORA INNOVATHON 2026 - 24 Hour Hackathon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a0033, #000a1a, #001a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Particle Canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: #00ff88;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 250px;
+            height: 250px;
+            background: #ff00ff;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 200px;
+            height: 200px;
+            background: #00d4ff;
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .shape4 {
+            width: 280px;
+            height: 280px;
+            background: #ffaa00;
+            top: 30%;
+            right: 30%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(0, 100px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-top: 30px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ff88, #00d4ff, #ff00ff, #ffaa00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 5s ease infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            letter-spacing: 3px;
+        }
+
+        @keyframes gradientText {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #00ff88;
+            margin-top: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .university {
+            font-size: 1.2em;
+            color: #00d4ff;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+        }
+
+        .event-dates {
+            font-size: 1.1em;
+            color: #ffaa00;
+            margin-top: 10px;
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(255, 170, 0, 0.6);
+        }
+
+        /* Countdown Timer */
+        .timer-section {
+            margin-top: 50px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .timer-label {
+            font-size: 1.5em;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .countdown {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            padding: 30px 40px;
+            min-width: 150px;
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2),
+                inset 0 0 20px rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2),
+                    inset 0 0 20px rgba(0, 255, 136, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 8px 40px rgba(0, 255, 136, 0.4),
+                    inset 0 0 30px rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        .time-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: rgba(0, 255, 136, 0.6);
+            box-shadow: 0 15px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        .time-value {
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 1em;
+            color: #00d4ff;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Control Buttons */
+        .controls {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #000;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.5);
+        }
+
+        .btn-stop {
+            background: linear-gradient(135deg, #ff00ff, #ff4444);
+            color: #fff;
+        }
+
+        .btn-stop:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Status Message */
+        .status {
+            margin-top: 30px;
+            font-size: 1.5em;
+            font-weight: 600;
+            text-align: center;
+            padding: 15px 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .status.running {
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        .status.stopped {
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+        }
+
+        .status.completed {
+            color: #ffaa00;
+            text-shadow: 0 0 20px rgba(255, 170, 0, 0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5em;
+            }
+
+            .subtitle {
+                font-size: 1.3em;
+            }
+
+            .university {
+                font-size: 1em;
+            }
+
+            .countdown {
+                gap: 15px;
+            }
+
+            .time-box {
+                padding: 20px 30px;
+                min-width: 120px;
+            }
+
+            .time-value {
+                font-size: 3em;
+            }
+
+            .controls {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+
+        .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 60px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.side-img {
+    width: 60px;
+    height: auto;
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="background"></div>
+    <canvas id="particles"></canvas>
+
+    <div class="floating-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="shape shape4"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                 <img src="cropped_circle_image (5).png" alt="Left Logo" class="side-img">
+                <img src="cropped_circle_image.png" class="side-img">
+
+                <h1 class="logo">XPLORA INNOVATHON 2026</h1>
+
+                <img src="cropped_circle_image (4).png" alt="Right Logo" class="side-img">
+                <img src="cropped_circle_image (3).png" alt="Right Logo" class="side-img">
+            </div>
+            <p class="subtitle">24-Hour Hackathon</p>
+            <p class="university">Centurion University of Technology and Management</p>
+            <p class="university">Bhubaneswar</p>
+            <p class="event-dates">February 11, 2026 (11:00 AM) - February 12, 2026 (11:00 AM)</p>
+        </div>
+
+        <div class="timer-section">
+            <h2 class="timer-label">⏱️ HACKATHON COUNTDOWN ⏱️</h2>
+            <div class="countdown">
+                <div class="time-box">
+                    <div class="time-value" id="hours">24</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" id="startBtn"><span>▶ START</span></button>
+            <button class="btn btn-stop" id="stopBtn" disabled><span>⏸ STOP</span></button>
+        </div>
+
+        <div class="status" id="status">Ready to start the hackathon!</div>
+    </div>
+
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+        const colors = ['#00ff88', '#00d4ff', '#ff00ff', '#ffaa00'];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Countdown Timer Logic with Auto Start/Stop
+        // Hackathon Start: February 11, 2026 at 11:00 AM
+        // Hackathon End: February 12, 2026 at 11:00 AM
+        const hackathonStart = new Date('2026-02-11T11:00:00');
+        const hackathonEnd = new Date('2026-02-12T11:00:00');
+
+        let totalSeconds = 24 * 60 * 60; // 24 hours
+        let interval = null;
+        let isRunning = false;
+        let autoStarted = false;
+
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusEl = document.getElementById('status');
+
+        function updateDisplay() {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+
+            // Update status
+            if (totalSeconds === 0) {
+                statusEl.textContent = '🎉 HACKATHON COMPLETED! 🎉';
+                statusEl.className = 'status completed';
+                stopTimer();
+            } else if (isRunning) {
+                const now = new Date();
+                const timeLeft = hackathonEnd - now;
+                const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
+                statusEl.textContent = `🚀 Hackathon In Progress! ${hoursLeft}h remaining! Keep Coding! 💻`;
+                statusEl.className = 'status running';
+            }
+        }
+
+        function startTimer() {
+            if (totalSeconds === 0) {
+                totalSeconds = 24 * 60 * 60; // Reset to 24 hours
+            }
+
+            isRunning = true;
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            statusEl.textContent = '🚀 Hackathon In Progress! Keep Coding! 💻';
+            statusEl.className = 'status running';
+
+            interval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateDisplay();
+                } else {
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            isRunning = false;
+            clearInterval(interval);
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+
+            if (totalSeconds === 0) {
+                statusEl.textContent = '🎉 HACKATHON COMPLETED! 🎉';
+                statusEl.className = 'status completed';
+            } else {
+                statusEl.textContent = '⏸️ Hackathon Paused';
+                statusEl.className = 'status stopped';
+            }
+        }
+
+        // Auto-start and auto-stop functionality
+        function checkAutoStartStop() {
+            const now = new Date();
+
+            // Check if we should auto-start
+            if (now >= hackathonStart && now < hackathonEnd && !isRunning && !autoStarted) {
+                // Calculate remaining time
+                const timeRemaining = hackathonEnd - now;
+                totalSeconds = Math.floor(timeRemaining / 1000);
+                autoStarted = true;
+                startTimer();
+                console.log('Hackathon auto-started!');
+            }
+
+            // Check if we should auto-stop
+            if (now >= hackathonEnd && isRunning) {
+                totalSeconds = 0;
+                stopTimer();
+                statusEl.textContent = '🎉 HACKATHON COMPLETED! Time\'s Up! 🎉';
+                statusEl.className = 'status completed';
+                console.log('Hackathon auto-stopped!');
+            }
+
+            // Update countdown to start time if before hackathon
+            if (now < hackathonStart) {
+                const timeToStart = hackathonStart - now;
+                const daysToStart = Math.floor(timeToStart / (1000 * 60 * 60 * 24));
+                const hoursToStart = Math.floor((timeToStart % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutesToStart = Math.floor((timeToStart % (1000 * 60 * 60)) / (1000 * 60));
+                const secondsToStart = Math.floor((timeToStart % (1000 * 60)) / 1000);
+
+                statusEl.textContent = `⏰ Hackathon starts in: ${daysToStart}d ${hoursToStart}h ${minutesToStart}m ${secondsToStart}s`;
+                statusEl.className = 'status';
+            }
+        }
+
+        // Check auto-start/stop every second
+        setInterval(checkAutoStartStop, 1000);
+
+        // Initial check
+        checkAutoStartStop();
+
+        startBtn.addEventListener('click', startTimer);
+        stopBtn.addEventListener('click', stopTimer);
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+
+</html>
